@@ -36,7 +36,7 @@ module Math
       sum += 4 * res
     end
 
-    (1..(n-1)).step(2).each do |number|
+    (2..(n-2)).step(2).each do |number|
       res = yield(a + number * h)
       sum += 2 * res
     end

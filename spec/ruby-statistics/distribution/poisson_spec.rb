@@ -21,6 +21,12 @@ describe RubyStatistics::Distribution::Poisson do
         expect(poisson.cumulative_function(number)).to be_within(0.001).of(results[index])
       end
     end
+
+    it 'returns e^-lambda for zero occurrences' do
+      [1, 4, 10].each do |l|
+        expect(described_class.new(l).cumulative_function(0)).to be_within(1.0e-9).of(Math.exp(-l))
+      end
+    end
   end
 
   describe '#mean' do
