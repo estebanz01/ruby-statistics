@@ -59,6 +59,12 @@ describe Math do
       expect(function_b.floor).to eq res_b.floor
     end
 
+    it 'is exact for a cubic polynomial' do
+      result = described_class.simpson_rule(0, 1, 10) { |x| x ** 3 }
+
+      expect(result).to be_within(1.0e-12).of(0.25)
+    end
+
     it 'is not defined when the iterations are not even numbers' do
       expect(
         described_class.simpson_rule(1, 2, 3) { |x| x }
@@ -87,7 +93,7 @@ describe Math do
     end
 
     it 'returns the expected calculation' do
-      results = [0.6322, 0.594, 1.1536, 3.3992, 13.4283]
+      results = [0.6321, 0.594, 1.1536, 3.3992, 13.4282]
 
       (1..5).each_with_index do |number, index|
         expect(

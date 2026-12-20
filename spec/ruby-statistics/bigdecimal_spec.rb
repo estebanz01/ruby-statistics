@@ -40,7 +40,7 @@ describe BigDecimal do
     end
 
     it 'returns the expected calculationi for the lower incomplete gamma function' do
-      results = [0.6322, 0.594, 1.1536, 3.3992, 13.4283]
+      results = [0.6321, 0.594, 1.1536, 3.3992, 13.4282]
 
       (1..5).each_with_index do |number, index|
         expect(
